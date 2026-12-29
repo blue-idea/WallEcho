@@ -1,0 +1,42 @@
+.studio select,
+.studio input {
+  background: hsl(var(--secondary) / 0.75);
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.studio select:hover,
+.studio input:hover {
+  border-color: hsl(var(--primary) / 0.45);
+}
+.studio button {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.stage {
+  background:
+    radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px) center/16px 16px,
+    linear-gradient(180deg, hsl(var(--secondary) / 0.85) 0%, hsl(var(--surface) / 0.9) 100%);
+}
+.art {
+  background:
+    radial-gradient(ellipse 75% 115% at 10% 125%, #0d373f 55%, transparent 56%),
+    radial-gradient(ellipse 90% 120% at 94% 145%, #1e7374 63%, transparent 64%),
+    linear-gradient(154deg, #14263c, #358a96 60%, #ffd99c);
+}
+.panel:nth-child(even) .art {
+  background:
+    radial-gradient(ellipse 95% 110% at 90% 140%, #392844 60%, transparent 61%),
+    radial-gradient(ellipse 85% 105% at 8% 123%, #944d57 62%, transparent 63%),
+    linear-gradient(155deg, #423561, #ce7264 62%, #fcd397);
+}
+.panel:hover .art {
+  border-color: hsl(var(--primary) / 0.45);
+}
+.panel[aria-pressed="true"] .art {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+  box-shadow: 0 0 24px -6px hsl(var(--glow) / 0.45);
+}

@@ -1,0 +1,17 @@
+node_modules/
+frontend/dist/
+build/bin/
+.env
+.env.*
+docs/spec/info.md
+*.exe
+
+frontend/wailsjs/
+frontend/coverage/
+frontend/package.json.md5
+docs/info.md
+docs/TodoList.md
+build/windows/wails.exe.manifest.tmp
+
+*.dpapi
+docs/knowledge/
