@@ -28,10 +28,13 @@ For separate wallpapers on macOS, extend your desktop and turn off **Show on all
 3. Choose a **Fit** mode and check the preview. To change a second display, repeat the first two steps for that screen.
 4. Check the names beside **Apply to**, then click **Apply wallpaper**. Displays without a new image keep their current wallpaper.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/home-wirte.png">
-  <img src="assets/home.png" width="760" alt="Console showing a rocky coast on Display 1 and colorful fields on the selected primary display, with the photo library below">
-</picture>
+**Dark theme**
+
+![Dark Console with Display 2 selected and a landscape highlighted in the library](assets/home.png)
+
+**Light theme**
+
+![Light Console showing the coastline on Display 1 and colorful fields on Display 2](assets/home-wirte.png)
 
 *The green outline marks Display 2. Picking a new photo here leaves the coastline on Display 1 unchanged. The screenshots show the earlier “Bing Wallpaper” title.*
 
