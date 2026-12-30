@@ -1,6 +1,6 @@
 {
-  "name": "Wallpaper",
-  "outputfilename": "Wallpaper",
+  "name": "WallEcho",
+  "outputfilename": "WallEcho",
   "frontend:install": "pnpm install --frozen-lockfile",
   "frontend:build": "pnpm build",
   "frontend:dev:watcher": "pnpm dev",

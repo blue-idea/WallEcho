@@ -111,3 +111,6 @@ v1 · 2026-12-27 · 已定稿
 - AC-002 使用 `wails build` 生成的程序首次启动时独立初始化，保存与重启均不影响开发数据。
 
 v1.REQ-012-AC-003 使用 `wails dev` 时，原生窗口标题显示 `[DEV] Wallpaper`，正式版保持 `Wallpaper`。
+
+## v1.REQ-013 分发
+AC-001 正式启动时仅提示较新稳定版本，经确认校验并安装。AC-002 发布 Windows x64、macOS 通用包并支持 Homebrew。

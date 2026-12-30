@@ -1,0 +1,75 @@
+name: Release
+on:
+  push:
+    branches: [feat/TASK-026-release]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows/amd64
+            asset: WallEcho.exe
+          - os: macos-latest
+            platform: darwin/universal
+            asset: WallEcho-macOS.zip
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@10.34.10
+      - run: pnpm --dir frontend install --frozen-lockfile && pnpm --dir frontend build
+      - run: go run ./tools/icon && go test -tags production -cover ./...
+      - run: go install github.com/wailsapp/wails/v2/cmd/wails@$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v2)
+      - name: Package
+        run: |
+          version=dev
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            version="$GITHUB_REF_NAME"
+          fi
+          wails build -s -skipbindings -platform ${{ matrix.platform }} -ldflags "-X wallpaper/config.ReleaseVersion=$version"
+          cd build/bin
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            lipo -verify_arch arm64 x86_64 WallEcho.app/Contents/MacOS/WallEcho
+            if [[ "$version" != dev ]]; then
+              plutil -replace CFBundleShortVersionString -string "${version#v}" WallEcho.app/Contents/Info.plist
+              plutil -replace CFBundleVersion -string "${version#v}" WallEcho.app/Contents/Info.plist
+            fi
+            codesign --force --deep --sign - WallEcho.app
+            codesign --verify --deep --strict WallEcho.app
+            ditto -c -k --keepParent WallEcho.app WallEcho-macOS.zip
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: build/bin/${{ matrix.asset }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: |
+          sha256sum WallEcho.exe WallEcho-macOS.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "WallEcho $GITHUB_REF_NAME" --notes "Windows x64 portable executable and universal macOS app. Includes startup update checks. Windows is unsigned and macOS is ad-hoc signed without notarization." WallEcho.exe WallEcho-macOS.zip SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}

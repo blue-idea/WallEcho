@@ -151,3 +151,6 @@
 
 ## TASK-025 开发版窗口标识
 - [x] v1.REQ-012-AC-003。Unit 检查两套构建配置，实测 Windows 窗口标题并用 Playwright 对比开发页面。
+
+## TASK-026 双平台发布
+- [ ] v1.REQ-013-AC-001、002。Unit 测试版本与摘要，Integration 验证双平台制品、发布及 Cask。
