@@ -31,3 +31,4 @@ TASK-022 | v1.REQ-011-AC-001 至 004 | ac/TASK-022-AC.md | reports/TASK-022-repo
 | TASK-024 | 数据隔离 | v1.REQ-012-AC-001、002 | Windows 验证通过 | config、main.go、state.go、frontend/src/config/storage.ts | isolation_test.go、production_test.go、storage.test.ts | [矩阵](ac/TASK-024-AC.md) | 2026-12-29 |
 
 | TASK-025 | 开发窗口标识 | v1.REQ-012-AC-003 | Windows 实测通过 | config、main.go | TestWindowTitle | [矩阵](ac/TASK-025-AC.md) | 2026-12-29 |
+| TASK-026 | 双平台发布 | v1.REQ-013-AC-001、002 | 已发布，跨版本升级待实测 | update.go、release.yml | TestUpdate、Homebrew | [矩阵](ac/TASK-026-AC.md) | 2026-12-30 |
