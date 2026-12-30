@@ -1,5 +1,10 @@
 package main
 
+// Wails 原生对话框在 macOS SDK 中引用 UTType。
+
+// #cgo LDFLAGS: -framework UniformTypeIdentifiers
+import "C"
+
 import (
 	"errors"
 	"os"

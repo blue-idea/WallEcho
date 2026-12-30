@@ -1,0 +1,14 @@
+name: Homebrew installation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - run: brew install --cask blue-idea/tap/wallecho
+      - run: |
+          test -x /Applications/WallEcho.app/Contents/MacOS/WallEcho
+          codesign --verify --deep --strict /Applications/WallEcho.app
+          lipo -verify_arch arm64 x86_64 /Applications/WallEcho.app/Contents/MacOS/WallEcho
+          brew uninstall --cask wallecho

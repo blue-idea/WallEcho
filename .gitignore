@@ -1,6 +1,8 @@
 node_modules/
 frontend/dist/
 build/bin/
+build/windows/icon.ico
+build/appicon.png
 .env
 .env.*
 docs/spec/info.md

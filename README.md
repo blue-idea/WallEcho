@@ -1,4 +1,17 @@
-# Wallpaper
+# WallEcho
+
+## 安装和升级
+
+Windows x64 从 [GitHub Releases](https://github.com/blue-idea/WallEcho/releases/latest) 下载 `WallEcho.exe`，放到当前用户可写的目录运行。macOS 可解压 `WallEcho-macOS.zip`，将应用移到“应用程序”，或通过 Homebrew 安装。
+
+```sh
+brew install --cask blue-idea/tap/wallecho
+brew update && brew upgrade --cask --greedy wallecho
+```
+
+正式发布包启动后检查 GitHub 最新稳定版。确认后下载、校验 SHA-256 并重启，请先保存工作。Homebrew 用户也可以拒绝提示并通过上面的命令升级。Windows 包未签名，macOS 通用包采用本地签名，未经 Apple 公证，系统可能阻止启动。校验值见发布页的 `SHA256SUMS`。
+
+从源码构建前执行 `go run ./tools/icon`。发布时推送 `v主版本.次版本.修订号` 标签，由 Actions 注入版本、生成双平台产物并发布。之后用 macOS 压缩包的 SHA-256 更新 tap 中的 `Casks/wallecho.rb`。
 
 Windows 10/11 和 macOS 多屏壁纸工具。构建时根据目标系统自动选用 Windows COM 或 macOS AppKit，标题栏样式不影响壁纸设置。使用 Go、Wails 2 和 frontend 中的 React 界面。Windows 需要 WebView2 运行时。
 
