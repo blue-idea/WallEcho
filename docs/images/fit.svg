@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 174" width="1000" height="174" role="img" aria-labelledby="title">
+  <title id="title">Five ways to fit a square image on a widescreen display</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#485993"/>
+      <stop offset=".68" stop-color="#ffa782"/>
+    </linearGradient>
+    <g id="scene">
+      <path fill="url(#sky)" d="M0 0h60v60H0z"/>
+      <circle cx="41" cy="26" r="9" fill="#fff0bc"/>
+      <path fill="#5d4d7d" d="M0 37 15 20 37 42 55 32 60 38V60H0z"/>
+      <path fill="#243455" d="M0 32 23 42 60 29V60H0z"/>
+      <path fill="#409b9a" d="M0 44H60V60H0z"/>
+      <path stroke="#ffe0a8" d="M33 46h16m-13 3h9m-6 3h4"/>
+    </g>
+    <pattern id="tiles" width="60" height="60" patternUnits="userSpaceOnUse">
+      <use xlink:href="#scene"/>
+    </pattern>
+    <clipPath id="screen"><rect width="180" height="102" rx="7"/></clipPath>
+    <rect id="back" width="180" height="102" rx="7" fill="#26323e"/>
+  </defs>
+  <rect width="1000" height="174" rx="14" fill="#10161e"/>
+  <g transform="translate(14 16)" clip-path="url(#screen)">
+    <use xlink:href="#scene" transform="translate(0 -39) scale(3)"/>
+  </g>
+  <g transform="translate(212 16)">
+    <use xlink:href="#back"/>
+    <use xlink:href="#scene" transform="translate(39 0) scale(1.7)"/>
+  </g>
+  <g transform="translate(410 16)" clip-path="url(#screen)">
+    <use xlink:href="#scene" transform="scale(3 1.7)"/>
+  </g>
+  <g transform="translate(608 16)">
+    <use xlink:href="#back"/>
+    <use xlink:href="#scene" x="60" y="21"/>
+  </g>
+  <rect x="0" y="0" transform="translate(806 16)" width="180" height="102" rx="7" fill="url(#tiles)"/>
+  <g fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="20">
+    <text x="104" y="151">Cover</text>
+    <text x="302" y="151">Contain</text>
+    <text x="500" y="151">Stretch</text>
+    <text x="698" y="151">Center</text>
+    <text x="896" y="151">Tile</text>
+  </g>
+</svg>
