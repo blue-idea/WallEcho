@@ -10,5 +10,5 @@ jobs:
       - run: |
           test -x /Applications/WallEcho.app/Contents/MacOS/WallEcho
           codesign --verify --deep --strict /Applications/WallEcho.app
-          lipo -verify_arch arm64 x86_64 /Applications/WallEcho.app/Contents/MacOS/WallEcho
+          lipo /Applications/WallEcho.app/Contents/MacOS/WallEcho -verify_arch arm64 x86_64
           brew uninstall --cask wallecho

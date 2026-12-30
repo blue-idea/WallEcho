@@ -44,7 +44,7 @@ jobs:
           wails build -s -skipbindings -platform ${{ matrix.platform }} -ldflags "-X wallpaper/config.ReleaseVersion=$version"
           cd build/bin
           if [[ "$RUNNER_OS" == macOS ]]; then
-            lipo -verify_arch arm64 x86_64 WallEcho.app/Contents/MacOS/WallEcho
+            lipo WallEcho.app/Contents/MacOS/WallEcho -verify_arch arm64 x86_64
             if [[ "$version" != dev ]]; then
               plutil -replace CFBundleShortVersionString -string "${version#v}" WallEcho.app/Contents/Info.plist
               plutil -replace CFBundleVersion -string "${version#v}" WallEcho.app/Contents/Info.plist
